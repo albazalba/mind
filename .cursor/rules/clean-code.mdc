@@ -1,0 +1,64 @@
+---
+description: Clean code, reuse, low duplication, and maintainability standards for MIND
+alwaysApply: true
+---
+
+# Coding best practices
+
+Write code that a teammate can understand in one pass. Prefer clarity over cleverness.
+
+## Clarity
+
+- Use names that say what the thing *is* or *does* (`get_current_user`, not `gcu`).
+- Keep functions small and single-purpose. If a function needs a paragraph comment to explain, split it.
+- Prefer early returns over deep nesting.
+- Avoid magic numbers/strings; use named constants or shared helpers.
+- Match existing file style (imports, typing, naming) before inventing a new one.
+
+## Reuse, don’t duplicate
+
+- Before copying a block, extract a shared helper/module/component.
+- Frontend: shared UI in `components/`; product behavior in `features/`; API in `lib/api.ts`.
+- Backend: thin routers → services/agents; shared auth in `services/auth.py` / `auth/*`.
+- Do not re-implement password hashing, sessions, rate limits, or citation filtering — use existing modules.
+- One source of truth for types/schemas that cross the API boundary.
+
+## Structure
+
+- Separate concerns: auth ≠ authorization ≠ business logic ≠ presentation.
+- Do not put business rules in React components or SQL in UI.
+- Prefer composition over inheritance and over giant “god” files.
+- Delete dead code; don’t comment-out large unused blocks.
+
+## Correctness & safety (this app)
+
+- Never trust the client for `userId` or roles; derive identity from the session.
+- Never invent citations; never log passwords, tokens, or conversation bodies.
+- Validate inputs server-side; return safe user-facing errors.
+- Handle failure explicitly; don’t swallow exceptions empty-handed.
+
+## Changes
+
+- Change only what the task needs; no drive-by refactors unrelated to the request.
+- When extracting shared code, update call sites in the same change.
+- Add or update tests for behavior you change (especially auth, ownership, safety).
+- If structure or public API changes, update `docs/modules/` accordingly.
+
+## Avoid
+
+```text
+❌ Copy-paste with tiny edits across files
+❌ God functions / mega-components
+❌ Vague names (data, temp, handleStuff)
+❌ Hidden side effects in getters
+❌ Premature abstraction with no second use case
+❌ LocalStorage for auth tokens
+```
+
+```text
+✅ Shared helper used in 2+ places
+✅ Small functions with clear names
+✅ Explicit error paths
+✅ Reuse PasswordService / require_ownership / api.ts
+✅ Docs + tests kept in sync with behavior
+```

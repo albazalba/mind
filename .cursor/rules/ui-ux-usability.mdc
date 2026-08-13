@@ -1,0 +1,60 @@
+---
+description: UI/UX must stay clear, calm, and easy for real users
+globs: frontend/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# Usable UI / UX
+
+MIND helps people explore sensitive thoughts about their mind. The interface must feel **clear, calm, and easy to use** — never clever at the user’s expense.
+
+## Primary goal
+
+A first-time user should understand:
+
+1. Where they are
+2. What they can do next
+3. How to get back / sign out / change account settings
+
+If those are unclear, the UI is wrong.
+
+## Clarity over decoration
+
+- One job per screen or section: one headline, short supporting text, one primary action.
+- Prefer plain language (“Sign out”, “Profile”, “Settings”) over jargon or cute labels.
+- Show account controls (profile / settings / sign out) in a stable, obvious place (sidebar footer).
+- Loading, empty, error, and success states must be explicit — never a silent blank screen.
+- Errors should say what happened and what to try next, without exposing internals.
+
+## Usability basics
+
+- Large enough tap/click targets; readable contrast; keyboard-friendly forms.
+- Labels on every input; password show/hide; disable buttons while submitting.
+- Don’t hide critical actions behind obscure menus.
+- Keep navigation consistent across `/app` pages via `WorkspaceShell`.
+- On mobile, important actions (new chat, account) must still be reachable without hunting.
+
+## Auth & sensitive flows
+
+- Auth screens: minimal, calm, premium — match the product voice.
+- Never reveal whether an email exists via UI copy.
+- Sensitive actions (password, sessions, export, delete) need clear confirmation + re-auth when required.
+- Delete / irreversible actions use plain warnings and explicit confirmation.
+
+## Visual direction (existing product)
+
+- Follow the editorial look already in the app (serif headlines, mono labels, restrained borders).
+- Avoid generic AI-template UI: purple gradients, pill spam, emoji decoration, dashboard clutter.
+- Motion only when it helps hierarchy or feedback — not noise.
+- Do not rebuild the design system mid-task; extend what exists.
+
+## Before shipping a UI change
+
+Ask:
+
+- Can a non-technical user find Profile and Sign out in under 5 seconds?
+- Is the next step obvious without reading a manual?
+- Are empty/loading/error states handled?
+- Does this still feel calm for someone discussing personal mental patterns?
+
+If not, simplify before merging.

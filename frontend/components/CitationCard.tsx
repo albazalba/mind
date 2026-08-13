@@ -1,0 +1,35 @@
+import type { Citation } from "@/lib/types";
+import { EvidenceBadge } from "./EvidenceBadge";
+
+export function CitationCard({ citation }: { citation: Citation }) {
+  const href =
+    citation.url ||
+    (citation.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${citation.pmid}/` : "") ||
+    (citation.doi ? `https://doi.org/${citation.doi}` : "");
+  if (!citation.doi && !citation.pmid) return null;
+
+  return (
+    <article className="border-t border-rule py-4">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="font-serif text-[15px] leading-snug">{citation.title}</p>
+        <EvidenceBadge level={citation.evidence_strength} />
+      </div>
+      <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-ink-3">
+        {citation.journal}
+        {citation.year ? ` · ${citation.year}` : ""}
+        {citation.study_type ? ` · ${citation.study_type}` : ""}
+      </p>
+      {citation.findings ? <p className="mt-2 text-sm text-ink-2">{citation.findings}</p> : null}
+      <p className="mt-2 font-mono text-[11px] text-ink-3">
+        {citation.doi ? `DOI ${citation.doi}` : null}
+        {citation.doi && citation.pmid ? " · " : null}
+        {citation.pmid ? `PMID ${citation.pmid}` : null}
+      </p>
+      {href ? (
+        <a href={href} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-forest underline-offset-4 hover:underline">
+          View research
+        </a>
+      ) : null}
+    </article>
+  );
+}

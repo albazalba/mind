@@ -1,0 +1,22 @@
+import Link from "next/link";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 border-t border-rule">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-ink-3 md:flex-row md:justify-between">
+        <p className="max-w-xl">
+          MIND is an educational system. It is not a licensed clinician, not a diagnostic instrument, and not a crisis service.
+          If you are in danger, contact local emergency services. International Association for Suicide Prevention:{" "}
+          <a className="underline underline-offset-4" href="https://www.iasp.info/suicidalthoughts/">
+            iasp.info
+          </a>
+        </p>
+        <div className="flex gap-6 font-mono text-[11px] uppercase tracking-[0.16em]">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/research">Research</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

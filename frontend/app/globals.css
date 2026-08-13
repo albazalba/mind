@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3efe6;
+  --ink: #161513;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #2c3d34;
+  color: #f3efe6;
+}
+
+.editorial h1,
+.editorial h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.editorial h1:first-child,
+.editorial h2:first-child,
+.editorial h3:first-child {
+  margin-top: 0;
+}
+
+.editorial h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.editorial p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: #2a2824;
+}
+
+.editorial strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.editorial em {
+  font-style: italic;
+}
+
+.editorial ul,
+.editorial ol {
+  margin: 0.35rem 0 1.15rem;
+  padding-left: 1.25rem;
+}
+
+.editorial ul {
+  list-style: disc;
+}
+
+.editorial ol {
+  list-style: decimal;
+}
+
+.editorial li {
+  margin-bottom: 0.45rem;
+  line-height: 1.65;
+  padding-left: 0.15rem;
+}
+
+.editorial li::marker {
+  color: #8a8478;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}

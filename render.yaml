@@ -1,0 +1,55 @@
+# Render Blueprint — API only (frontend deploys on Vercel).
+# Dashboard: https://dashboard.render.com → New → Blueprint
+# Docs: docs/deploy.md
+
+services:
+  - type: web
+    name: mind-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_NAME
+        value: MIND
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      # Allow signup without SMTP until you configure email delivery.
+      - key: AUTH_REQUIRE_VERIFIED
+        value: "false"
+      - key: LLM_PROVIDER
+        value: auto
+      - key: LOG_CONVERSATION_CONTENT
+        value: "false"
+      - key: PORT
+        value: "8000"
+
+      # Set these in the Render dashboard (sync: false = secret, not in git).
+      - key: APP_SECRET_KEY
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      # Neon (or other Postgres). Use asyncpg scheme for DATABASE_URL.
+      # Example: postgresql+asyncpg://user:pass@host/db?ssl=require
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_SYNC
+        sync: false
+      # Your Vercel URL, e.g. https://mind.vercel.app (comma-separate previews if needed)
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: BACKEND_ORIGIN
+        sync: false

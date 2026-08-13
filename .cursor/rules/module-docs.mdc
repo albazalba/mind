@@ -1,0 +1,46 @@
+---
+description: Always read and update docs/modules before changing MIND code
+alwaysApply: true
+---
+
+# Module documentation is mandatory
+
+MIND’s module docs live in `docs/modules/`. They describe how each area works and which stack it uses.
+
+## Before you change code
+
+1. Identify which module(s) you will touch using `docs/modules/README.md`.
+2. **Read** those module docs (and related docs like `docs/authentication.md` if auth-related).
+3. Follow the documented architecture — do not invent a parallel pattern.
+
+## While changing code
+
+- Prefer established libraries and the stacks listed in the module docs.
+- Keep authentication separate from authorization.
+- Never invent citations; never log conversation bodies or secrets.
+- Scope user data by session user (prevent IDOR).
+
+## After you change code
+
+Update the affected `docs/modules/*.md` in the **same** change when you:
+
+- Add/remove/rename a route, endpoint, or package
+- Change stack, dependencies, or env vars
+- Change auth, session, safety, or pipeline behavior
+- Move account/settings/logout UX
+
+If the overview map is wrong, update `docs/modules/00-overview.md` and the index table in `docs/modules/README.md`.
+
+## Module → path quick map
+
+| Touching… | Read… |
+|---|---|
+| `frontend/app/**` | `01-frontend-pages.md` |
+| `frontend/{components,features,lib,hooks}/**` | `02-frontend-ui.md` |
+| `backend/app/api/**`, `main.py` | `03-backend-api.md` |
+| `backend/app/{agents,safety,memory,neuroscience}/**` | `04-backend-agents.md` |
+| `backend/app/auth/**`, `services/auth.py` | `05-backend-auth.md` |
+| `backend/app/ai/**`, `llm-proxy` | `06-backend-ai.md` |
+| `models`, `retrieval`, `seed*`, `database` | `07-backend-data.md` |
+| `knowledge/**`, `prompts/**` | `08-knowledge-prompts.md` |
+| `tests/**` | `09-tests.md` |

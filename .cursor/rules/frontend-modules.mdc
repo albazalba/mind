@@ -1,0 +1,23 @@
+---
+description: Frontend changes must follow docs/modules frontend docs
+globs: frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend module rule
+
+Before editing frontend files, read:
+
+- `docs/modules/01-frontend-pages.md` (routes)
+- `docs/modules/02-frontend-ui.md` (components/features/lib)
+
+Requirements:
+
+- Use `lib/api.ts` for API calls (`credentials: "include"`).
+- Do not store auth tokens in `localStorage` / `sessionStorage`.
+- Account Profile / Settings / Sign out belong in `WorkspaceShell` sidebar footer (and settings pages).
+- Protect studio routes via `middleware.ts` cookie gate.
+- Match existing editorial Tailwind patterns; no random UI kit.
+- Follow `.cursor/rules/ui-ux-usability.mdc`: clear, calm, easy next steps; never hide critical actions.
+
+After route or API-client changes, update the frontend module docs.

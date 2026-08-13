@@ -1,0 +1,25 @@
+---
+description: Backend changes must follow docs/modules backend docs
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Backend module rule
+
+Before editing backend files, read the matching doc:
+
+- API → `docs/modules/03-backend-api.md`
+- Agents/safety → `docs/modules/04-backend-agents.md`
+- Auth → `docs/modules/05-backend-auth.md`
+- AI → `docs/modules/06-backend-ai.md`
+- Models/retrieval/seed → `docs/modules/07-backend-data.md`
+
+Requirements:
+
+- Derive user from session (`get_current_user` / `require_verified`), never from client `userId`.
+- Keep auth ≠ authorization helpers.
+- Argon2id passwords; hashed opaque sessions; generic auth errors.
+- Safety gate is non-overridable.
+- No invented citations; no conversation bodies in logs.
+
+After endpoint, schema, or pipeline changes, update the relevant module doc and tests.
