@@ -61,8 +61,8 @@ Required env (also listed in `render.yaml`):
 | `APP_ENV` | `production` |
 | `COOKIE_SECURE` | `true` |
 | `AUTH_REQUIRE_VERIFIED` | `false` until SMTP/email is configured |
-| `FRONTEND_ORIGIN` | `https://your-app.vercel.app` |
-| `BACKEND_ORIGIN` | `https://mind-api.onrender.com` |
+| `FRONTEND_ORIGIN` | `https://mind-phi-hazel.vercel.app` |
+| `BACKEND_ORIGIN` | `https://mind-api-6z54.onrender.com` |
 | `GROQ_API_KEY` | your key |
 | secrets | from `scripts/generate-secrets.sh` |
 | DB URLs | from Neon |
@@ -76,11 +76,11 @@ Free Render services sleep when idle; the first request after sleep can take ~30
 1. Import the GitHub repo in Vercel
 2. **Root Directory:** `frontend`
 3. Framework: Next.js (auto)
-4. Environment variable:
+4. Environment variable (or rely on committed `frontend/.env.production`):
 
 | Key | Value |
 |---|---|
-| `BACKEND_ORIGIN` | `https://mind-api.onrender.com` (no trailing slash) |
+| `BACKEND_ORIGIN` | `https://mind-api-6z54.onrender.com` (no trailing slash) |
 
 5. Deploy → copy the production URL
 6. Update Render `FRONTEND_ORIGIN` to that URL (comma-separate preview URLs if needed)
