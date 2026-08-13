@@ -2,7 +2,7 @@ import path from "path";
 import type { NextConfig } from "next";
 
 // Must match the running FastAPI port (see frontend/.env.local).
-const backend = process.env.BACKEND_ORIGIN || "http://127.0.0.1:8009";
+const backend = (process.env.BACKEND_ORIGIN || "http://127.0.0.1:8009").trim().replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.resolve(process.cwd()),

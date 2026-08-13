@@ -2,8 +2,24 @@ import { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
-const BACKEND = process.env.BACKEND_ORIGIN || "http://127.0.0.1:8009";
+const BACKEND = (process.env.BACKEND_ORIGIN || "http://127.0.0.1:8009").trim().replace(/\/$/, "");
+
+async function fetchBackend(target: string, init: RequestInit, attempts = 3): Promise<Response> {
+  let lastError: unknown;
+  for (let i = 0; i < attempts; i += 1) {
+    try {
+      return await fetch(target, init);
+    } catch (error) {
+      lastError = error;
+      if (i < attempts - 1) {
+        await new Promise((resolve) => setTimeout(resolve, 2000 * (i + 1)));
+      }
+    }
+  }
+  throw lastError;
+}
 
 /** Forward Set-Cookie so sessions bind to the Vercel host, not the API host. */
 function copySetCookies(upstream: Headers, out: Headers) {
@@ -39,7 +55,7 @@ async function proxy(request: NextRequest, path: string[]) {
 
   let upstream: Response;
   try {
-    upstream = await fetch(target, {
+    upstream = await fetchBackend(target, {
       method: request.method,
       headers,
       body,
