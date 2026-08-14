@@ -139,9 +139,12 @@ export function ConversationView({
   const clarifying = last?.structured?.clarifying;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col xl:grid xl:min-h-0 xl:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="flex min-h-0 flex-1 flex-col">
-        <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:h-auto lg:min-h-0 lg:flex-none lg:overflow-visible xl:grid xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
+      <div className="flex min-h-0 flex-1 flex-col lg:block lg:min-h-0">
+        <div
+          ref={scrollRef}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] lg:overflow-visible lg:flex-none"
+        >
           <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-10 md:py-12">
             {!messages.length && !busy ? (
               <div className="pt-4 sm:pt-10">

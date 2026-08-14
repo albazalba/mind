@@ -174,7 +174,7 @@ export function WorkspaceShell({
   };
 
   return (
-    <div className="studio-dvh flex min-h-0 flex-col lg:grid lg:grid-cols-[min(100%,280px)_1fr]">
+    <div className="flex h-[100dvh] max-h-[100dvh] min-h-0 flex-col overflow-hidden lg:h-auto lg:max-h-none lg:min-h-screen lg:overflow-visible lg:grid lg:grid-cols-[min(100%,280px)_1fr]">
       <header
         className="sticky top-0 z-30 flex items-center justify-between border-b border-rule bg-paper/95 px-4 py-3 backdrop-blur-sm lg:hidden"
         style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
