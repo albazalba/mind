@@ -14,6 +14,9 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
           <Link href="/psychology" className="hover:text-ink">
             Psychology
           </Link>
+          <Link href="/brain-and-behavior" className="hover:text-ink">
+            Behavior
+          </Link>
           <Link href="/research" className="hover:text-ink">
             Research
           </Link>

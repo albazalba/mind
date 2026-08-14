@@ -11,10 +11,13 @@ export function SiteFooter() {
             iasp.info
           </a>
         </p>
-        <div className="flex gap-6 font-mono text-[11px] uppercase tracking-[0.16em]">
+        <div className="flex flex-wrap gap-6 font-mono text-[11px] uppercase tracking-[0.16em]">
+          <Link href="/about">About</Link>
+          <Link href="/methodology">Methodology</Link>
+          <Link href="/disclaimer">Disclaimer</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
-          <Link href="/research">Research</Link>
+          <Link href="/contact">Contact</Link>
         </div>
       </div>
     </footer>

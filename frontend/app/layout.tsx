@@ -30,11 +30,15 @@ export const metadata: Metadata = {
     template: "%s — MIND",
   },
   description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: "MIND editorial" }],
   openGraph: {
     title: SITE.title,
     description: SITE.description,
     type: "website",
     siteName: "MIND",
+    locale: SITE.locale,
+    url: SITE.url,
   },
   twitter: {
     card: "summary_large_image",

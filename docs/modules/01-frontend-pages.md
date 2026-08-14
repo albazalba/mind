@@ -17,18 +17,27 @@ Production: Vercel serves `frontend/`; `app/api/[...path]` proxies to `BACKEND_O
 
 | Route | File | Behavior |
 |---|---|---|
-| `/` | `app/page.tsx` | Marketing home; CTA to register / explore |
-| `/[slug]` | `app/[slug]/page.tsx` | SEO topic pages from `content/topics.ts` |
-| `/research` | `app/research/page.tsx` | Public research explorer |
-| `/privacy` | `app/privacy/page.tsx` | Privacy policy |
-| `/terms` | `app/terms/page.tsx` | Terms |
-| `/login` | `app/login/page.tsx` | Email/password, optional MFA OTP, OAuth links |
-| `/register` | `app/register/page.tsx` | Name + email + password (12+) |
-| `/forgot-password` | `app/forgot-password/page.tsx` | Generic “if account exists…” copy |
-| `/reset-password` | `app/reset-password/page.tsx` | Token from query string |
-| `/verify-email` | `app/verify-email/page.tsx` | Verify email or confirm email-change |
-| `/auth/callback` | `app/auth/callback/page.tsx` | Post-OAuth redirect → `/app` |
-| `/admin` | `app/admin/page.tsx` | Admin desk; client checks `role === "admin"` then API |
+| `/` | `app/page.tsx` | Marketing home; cluster links; Organization + WebSite JSON-LD |
+| `/neuroscience`, `/neuroscience/[slug]` | `app/neuroscience/**` | Pillar + concept pages from `content/knowledge` |
+| `/psychology`, `/psychology/[slug]` | `app/psychology/**` | Psychology cluster |
+| `/brain-and-behavior`, `/brain-and-behavior/[slug]` | `app/brain-and-behavior/**` | Lived-question cluster |
+| `/research` | `app/research/page.tsx` | Curated research cards + explorer; `?q=` is `noindex` |
+| `/research/[slug]` | `app/research/[slug]/page.tsx` | Research topic pages (library only) |
+| `/about` `/editorial` `/methodology` `/disclaimer` `/contact` | `app/*/page.tsx` | Trust / E-E-A-T |
+| `/privacy` `/terms` | policy pages | |
+| `/[slug]` | `app/[slug]/page.tsx` | 301 map from legacy flat slugs (`permanentRedirect` + `next.config`) |
+| `/llms.txt` | `app/llms.txt/route.ts` | AI-discovery index of public knowledge URLs |
+| `/login` | `app/login/page.tsx` | Email/password, optional MFA OTP, OAuth links · **noindex** |
+| `/register` | `app/register/page.tsx` | Name + email + password (12+) · **noindex** |
+| `/forgot-password` | `app/forgot-password/page.tsx` | Generic “if account exists…” copy · **noindex** |
+| `/reset-password` | `app/reset-password/page.tsx` | Token from query string · **noindex** |
+| `/verify-email` | `app/verify-email/page.tsx` | Verify email or confirm email-change · **noindex** |
+| `/auth/callback` | `app/auth/callback/page.tsx` | Post-OAuth redirect → `/app` · **noindex** |
+| `/admin` | `app/admin/page.tsx` | Admin desk · **noindex** |
+
+Public knowledge pages are server-rendered from `frontend/content/knowledge`. Citations must exist in that catalog (DOI/PMID from `seed_data.py`). `app/sitemap.ts` lists only public URLs. `app/robots.ts` blocks `/app`, `/api`, auth, `/settings`.
+
+Auth and studio layouts export `robots: noindex`. `X-Robots-Tag` is also set in `next.config.ts`.
 
 ## Studio pages (`/app`)
 
@@ -56,6 +65,7 @@ Production: Vercel serves `frontend/`; `app/api/[...path]` proxies to `BACKEND_O
 
 ## Change checklist
 
-- New page → add row to this table + sitemap/robots if public SEO.
+- New page → add row to this table + sitemap/robots if public SEO. Knowledge pages go in `frontend/content/knowledge` (not a one-off markdown dump).
+- Auth-gated page → ensure middleware matcher covers it **and** noindex layout / `X-Robots-Tag`.
 - Auth-gated page → ensure middleware matcher covers it.
 - New API call → add to `frontend/lib/api.ts` and document in `03-backend-api.md` if new endpoint.

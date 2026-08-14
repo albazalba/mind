@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { generatePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms",
+export const metadata = generatePageMetadata({
+  title: "Terms of use",
   description: "Educational use, medical boundaries, and acceptable use of MIND.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

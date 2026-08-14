@@ -23,8 +23,10 @@ Auth API tests override DB with temp SQLite via `tests/auth/conftest.py` and use
 backend/.venv/bin/python -m pytest tests -q
 
 # frontend
-cd frontend && npx tsc --noEmit && npm run lint
+cd frontend && npx tsc --noEmit && npm run lint && npm run build
 ```
+
+`frontend/content/knowledge/index.ts` throws at import if titles, URLs, or related links are duplicate/broken. `next build` therefore validates the SEO catalog.
 
 ## Change checklist
 

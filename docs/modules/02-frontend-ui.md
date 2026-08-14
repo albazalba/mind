@@ -10,6 +10,10 @@
 | `SiteHeader.tsx` / `SiteFooter.tsx` | Public site chrome |
 | `Markdown.tsx` | Assistant markdown: `#`/`##`/`###`, lists, bold/italic; editorial typography |
 | `JsonLd.tsx` | SEO structured data |
+| `seo/KnowledgeArticle.tsx` | Public concept/question/research template + JSON-LD |
+| `seo/Breadcrumbs.tsx` | Visible crumbs + BreadcrumbList |
+| `seo/TrustPage.tsx` | About / policy chrome |
+| `seo/NoIndexLayout.tsx` | Shared `robots: noindex` for auth routes |
 | `CitationCard.tsx` / `EvidenceBadge.tsx` | Citation + evidence UI |
 | `auth/PasswordField.tsx` | Password + show/hide + strength |
 | `auth/ReauthForm.tsx` | Re-auth for sensitive settings |
@@ -31,19 +35,22 @@ Account controls live in the sidebar footer of `WorkspaceShell`, not only on the
 |---|---|
 | `api.ts` | Typed `fetch` client; `credentials: "include"`; never stores passwords in state beyond form fields |
 | `types.ts` | Shared TS types (`User`, `AuthSession`, messages, research, etc.) |
-| `seo.ts` | Site URL / SEO helpers |
+| `seo.ts` | `SITE`, `generatePageMetadata`, `absoluteUrl`, `NOINDEX` |
+| `jsonld.ts` | Organization, WebSite, Article, FAQ, Breadcrumb builders |
+| `knowledge-routes.ts` | Cluster `generateStaticParams` / metadata |
+| `analytics.ts` | Allowlisted events only; never conversation bodies |
 
 ## Other
 
 | Path | Role |
 |---|---|
 | `hooks/useSession.ts` | Re-exports session hook from WorkspaceShell |
-| `content/topics.ts` | Static SEO topic copy for `/[slug]` |
+| `content/knowledge/` | Canonical public SEO catalog (clusters, papers, redirects). Import asserts unique titles/URLs and live related links. |
 | `middleware.ts` | Cookie gate for `/app`, `/admin` |
 
 ## Proxy / config
 
-- `next.config.ts` — rewrites `/api/*` → backend; security headers; `/settings` redirects
+- `next.config.ts` — security headers, `X-Robots-Tag` on private routes, 301s from legacy flat slugs, `/settings` → studio
 - Default backend origin should match the running API (see `frontend/.env.local` `BACKEND_ORIGIN`)
 
 ## Change checklist

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { JsonLd } from "@/components/JsonLd";
-import { SITE } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 
 const STEPS = [
   { n: "01", name: "Brain", note: "Distributed systems of prediction, control, and learning." },
@@ -12,18 +12,34 @@ const STEPS = [
   { n: "05", name: "Change", note: "A small experiment, not a new identity." },
 ];
 
+const CLUSTERS = [
+  {
+    href: "/neuroscience",
+    title: "Neuroscience",
+    body: "Prediction, control, sleep, stress, and reward — without cartoon anatomy.",
+  },
+  {
+    href: "/psychology",
+    title: "Psychology",
+    body: "Patterns of attention, learning, and emotion. Processes, not diagnoses.",
+  },
+  {
+    href: "/brain-and-behavior",
+    title: "Brain and behavior",
+    body: "Lived questions: why we procrastinate, ruminate, avoid, and lose motivation.",
+  },
+  {
+    href: "/research",
+    title: "Research",
+    body: "A reviewed library. Citations only when a DOI or PMID exists in the store.",
+  },
+];
+
 export default function HomePage() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "MIND",
-          url: SITE.url,
-          description: SITE.description,
-        }}
-      />
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-6xl px-6 pb-24 pt-20 md:pt-28">
@@ -32,14 +48,15 @@ export default function HomePage() {
             Understand your mind.
           </h1>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">
-            Explore your thoughts, emotions and behavior through the lens of neuroscience and psychology.
+            Explore thoughts, emotions, and behavior through neuroscience and psychology. Direct answers first,
+            mechanisms second, limits always in view. Not a diagnosis.
           </p>
           <div className="mt-12 flex flex-wrap items-center gap-8">
             <Link
-              href="/register"
+              href="/brain-and-behavior"
               className="border border-ink bg-ink px-7 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper"
             >
-              Explore your mind
+              Why the mind does this
             </Link>
             <Link href="/research" className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-2 underline-offset-8 hover:underline">
               Explore the research
@@ -59,19 +76,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-16 px-6 py-24 md:grid-cols-2">
+        <section className="mx-auto max-w-6xl px-6 py-24">
+          <h2 className="font-serif text-3xl tracking-tightish">A knowledge map, not a slogan</h2>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {CLUSTERS.map((cluster) => (
+              <Link key={cluster.href} href={cluster.href} className="border border-rule p-6 hover:border-ink">
+                <h3 className="font-serif text-2xl">{cluster.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-2">{cluster.body}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto grid max-w-6xl gap-16 px-6 pb-24 md:grid-cols-2">
           <div>
             <h2 className="font-serif text-3xl tracking-tightish">Not advice. Mechanism.</h2>
             <p className="mt-5 leading-relaxed text-ink-2">
-              Most products tell you what to do. MIND is built to answer a harder question: why the mind is doing this — what psychology
-              describes, what neuroscience can responsibly suggest, how strong the evidence is, and what is still uncertain.
+              Most products tell you what to do. MIND is built to answer a harder question: why the mind is doing this —
+              what psychology describes, what neuroscience can responsibly suggest, how strong the evidence is, and what
+              is still uncertain.
             </p>
           </div>
           <div>
             <h2 className="font-serif text-3xl tracking-tightish">Evidence has a hierarchy.</h2>
             <p className="mt-5 leading-relaxed text-ink-2">
-              Meta-analyses are not blog posts. A conversation is not a brain scan. Citations appear only when a DOI or PMID exists in
-              the store. Myths about dopamine, unused brains, and 21-day rewiring are treated as myths.
+              Meta-analyses are not blog posts. A conversation is not a brain scan. Citations appear only when a DOI or
+              PMID exists in the store. Myths about dopamine, unused brains, and 21-day rewiring are treated as myths.
             </p>
           </div>
         </section>

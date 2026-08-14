@@ -48,7 +48,7 @@ mind/
 2. Backend: venv + `pip install -r backend/requirements.txt` → `uvicorn app.main:app --port 8009`
 3. Frontend: `npm run dev` with `BACKEND_ORIGIN` pointing at that port
 
-See root `README.md` and `.env.example`.
+Public SEO lives in `frontend/content/knowledge` (server-rendered cluster pages). Studio conversations stay behind `/app` and are not indexed. See `docs/modules/01-frontend-pages.md`.
 
 ## Production deploy
 

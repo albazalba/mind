@@ -1,22 +1,24 @@
 import type { MetadataRoute } from "next";
-import { TOPICS } from "@/content/topics";
-import { SITE } from "@/lib/seo";
+import { publicKnowledgePaths } from "@/content/knowledge";
+import { SITE, absoluteUrl } from "@/lib/seo";
+
+const TRUST = ["/about", "/editorial", "/methodology", "/disclaimer", "/contact", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/research", "/privacy", "/terms", "/login", "/register"];
-  const now = new Date();
+  const now = new Date("2026-08-14");
+  const staticPaths = ["/", "/research", ...TRUST];
   return [
     ...staticPaths.map((path) => ({
-      url: `${SITE.url}${path || "/"}`,
+      url: absoluteUrl(path),
       lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: path === "" ? 1 : 0.6,
+      changeFrequency: (path === "/" ? "weekly" : "monthly") as "weekly" | "monthly",
+      priority: path === "/" ? 1 : path === "/research" ? 0.8 : 0.5,
     })),
-    ...TOPICS.map((topic) => ({
-      url: `${SITE.url}/${topic.slug}`,
+    ...publicKnowledgePaths().map((path) => ({
+      url: `${SITE.url}${path}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: path.split("/").filter(Boolean).length === 1 ? 0.85 : 0.7,
     })),
   ];
 }
