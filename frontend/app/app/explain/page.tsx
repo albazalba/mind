@@ -25,9 +25,9 @@ export default function ExplainPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-8 py-16">
+    <main className="mx-auto max-w-2xl page-padding">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Signature</p>
-      <h1 className="mt-3 font-serif text-5xl tracking-tightish">Explain My Brain</h1>
+      <h1 className="heading-display mt-3">Explain My Brain</h1>
       <p className="mt-5 text-ink-2">
         A model of a possible loop — trigger to reinforcement — not a scan and not a diagnosis.
       </p>

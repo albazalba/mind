@@ -49,8 +49,8 @@ function LoginForm() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-md px-6 py-20">
-        <h1 className="font-serif text-4xl">Enter</h1>
+      <main className="mx-auto max-w-md page-padding">
+        <h1 className="font-serif text-3xl sm:text-4xl">Enter</h1>
         <p className="mt-3 text-ink-3">Your conversations stay on this system. They are not a public record.</p>
         <form onSubmit={onSubmit} className="mt-10 space-y-6">
           <label className="block">
@@ -61,7 +61,7 @@ function LoginForm() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full border-b border-ink bg-transparent py-2 outline-none"
+              className="mt-2 w-full border-b border-ink bg-transparent py-3 text-base outline-none"
             />
           </label>
           <PasswordField label="Password" value={password} onChange={setPassword} autoComplete="current-password" minLength={1} />
@@ -73,7 +73,7 @@ function LoginForm() {
                 autoComplete="one-time-code"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
-                className="mt-2 w-full border-b border-ink bg-transparent py-2 outline-none"
+                className="mt-2 w-full border-b border-ink bg-transparent py-3 text-base outline-none"
               />
             </label>
           ) : null}
@@ -81,7 +81,7 @@ function LoginForm() {
           <button
             type="submit"
             disabled={busy}
-            className="border border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper disabled:opacity-50"
+            className="touch-target border border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper disabled:opacity-50"
           >
             {busy ? "Checking…" : "Continue"}
           </button>

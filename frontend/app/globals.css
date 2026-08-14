@@ -10,12 +10,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -23,10 +25,43 @@ body {
   color: #f3efe6;
 }
 
+@layer utilities {
+  .touch-target {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center;
+  }
+
+  .page-padding {
+    @apply px-4 py-10 sm:px-6 sm:py-12 md:px-8 md:py-16;
+  }
+
+  .heading-display {
+    @apply font-serif text-3xl tracking-tightish sm:text-4xl md:text-5xl;
+  }
+
+  .studio-dvh {
+    min-height: 100dvh;
+    min-height: 100vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .editorial h1,
 .editorial h2 {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.4rem;
+  font-size: clamp(1.25rem, 4vw, 1.4rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -42,7 +77,7 @@ body {
 
 .editorial h3 {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 3.5vw, 1.15rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   margin-top: 1.5rem;

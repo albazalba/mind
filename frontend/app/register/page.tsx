@@ -41,8 +41,8 @@ export default function RegisterPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-md px-6 py-20">
-        <h1 className="font-serif text-4xl">Begin</h1>
+      <main className="mx-auto max-w-md page-padding">
+        <h1 className="font-serif text-3xl sm:text-4xl">Begin</h1>
         <p className="mt-3 text-ink-3">
           Educational use only. Not a substitute for a licensed professional. Do not use this product in a crisis.
         </p>
@@ -53,7 +53,7 @@ export default function RegisterPage() {
               value={displayName}
               autoComplete="nickname"
               onChange={(e) => setDisplayName(e.target.value)}
-              className="mt-2 w-full border-b border-ink bg-transparent py-2 outline-none"
+              className="mt-2 w-full border-b border-ink bg-transparent py-3 text-base outline-none"
             />
           </label>
           <label className="block">
@@ -64,7 +64,7 @@ export default function RegisterPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full border-b border-ink bg-transparent py-2 outline-none"
+              className="mt-2 w-full border-b border-ink bg-transparent py-3 text-base outline-none"
             />
           </label>
           <PasswordField label="Password (12+)" value={password} onChange={setPassword} autoComplete="new-password" showStrength />

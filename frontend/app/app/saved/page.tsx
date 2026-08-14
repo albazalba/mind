@@ -11,9 +11,9 @@ export default function SavedPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-2xl px-8 py-16">
+    <main className="mx-auto max-w-2xl page-padding">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Library</p>
-      <h1 className="mt-3 font-serif text-5xl tracking-tightish">Saved concepts</h1>
+      <h1 className="heading-display mt-3">Saved concepts</h1>
       <ul className="mt-12 space-y-8">
         {items.map((item) => (
           <li key={item.slug} className="border-t border-rule pt-6">

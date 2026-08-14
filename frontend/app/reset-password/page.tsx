@@ -36,8 +36,8 @@ function ResetForm() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-md px-6 py-20">
-        <h1 className="font-serif text-4xl">New password</h1>
+      <main className="mx-auto max-w-md page-padding">
+        <h1 className="font-serif text-3xl sm:text-4xl">New password</h1>
         <form onSubmit={onSubmit} className="mt-10 space-y-6">
           <PasswordField label="New password" value={password} onChange={setPassword} autoComplete="new-password" showStrength />
           <PasswordField label="Confirm" value={confirm} onChange={setConfirm} autoComplete="new-password" />
@@ -45,7 +45,7 @@ function ResetForm() {
           <button
             type="submit"
             disabled={busy || !token}
-            className="border border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper"
+            className="touch-target border border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper"
           >
             Save and enter
           </button>

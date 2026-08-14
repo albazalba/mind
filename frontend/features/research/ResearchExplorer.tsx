@@ -71,45 +71,47 @@ export function ResearchExplorer() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="mt-3 w-full bg-transparent font-serif text-2xl outline-none placeholder:text-ink-4"
+            className="mt-3 w-full bg-transparent font-serif text-xl outline-none placeholder:text-ink-4 sm:text-2xl"
             placeholder="Example: How does chronic stress affect memory?"
             autoComplete="off"
           />
         </label>
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
-          {FILTERS.map((f) => (
+        <div className="-mx-1 mt-6 overflow-x-auto pb-1">
+          <div className="flex min-w-max items-center gap-2 px-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3 sm:flex-wrap sm:gap-x-4 sm:gap-y-3">
+            {FILTERS.map((f) => (
+              <button
+                key={f.id || "all"}
+                type="button"
+                onClick={() => setStudyType(f.id)}
+                className={`touch-target shrink-0 ${studyType === f.id ? "text-ink underline underline-offset-4" : "hover:text-ink"}`}
+              >
+                {f.label}
+              </button>
+            ))}
             <button
-              key={f.id || "all"}
               type="button"
-              onClick={() => setStudyType(f.id)}
-              className={studyType === f.id ? "text-ink underline underline-offset-4" : "hover:text-ink"}
+              onClick={() => setRecent((v) => !v)}
+              className={`touch-target shrink-0 ${recent ? "text-ink underline underline-offset-4" : "hover:text-ink"}`}
             >
-              {f.label}
+              Newer only
             </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setRecent((v) => !v)}
-            className={recent ? "text-ink underline underline-offset-4" : "hover:text-ink"}
-          >
-            Newer only
-          </button>
-          <button
-            type="button"
-            onClick={() => setLive((v) => !v)}
-            className={live ? "text-ink underline underline-offset-4" : "hover:text-ink"}
-            title="Also search PubMed. Those results are not our reviewed library."
-          >
-            Also search PubMed
-          </button>
-          <button
-            type="submit"
-            disabled={loading || !query.trim()}
-            className="ml-auto border border-ink bg-ink px-4 py-2 text-paper disabled:opacity-40"
-          >
-            {loading ? "Searching…" : "Search"}
-          </button>
+            <button
+              type="button"
+              onClick={() => setLive((v) => !v)}
+              className={`touch-target shrink-0 ${live ? "text-ink underline underline-offset-4" : "hover:text-ink"}`}
+              title="Also search PubMed. Those results are not our reviewed library."
+            >
+              Also search PubMed
+            </button>
+          </div>
         </div>
+        <button
+          type="submit"
+          disabled={loading || !query.trim()}
+          className="touch-target mt-4 w-full border border-ink bg-ink px-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-paper disabled:opacity-40 sm:mt-6 sm:w-auto"
+        >
+          {loading ? "Searching…" : "Search"}
+        </button>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-3">
           Start with our reviewed library. Turn on <span className="text-ink">Also search PubMed</span> only if you want
           extra live results that have not been checked by MIND yet.

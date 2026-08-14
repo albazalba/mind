@@ -12,9 +12,9 @@ export default function TermsPage() {
   return (
     <>
       <SiteHeader />
-      <article className="mx-auto max-w-3xl px-6 py-16">
+      <article className="mx-auto max-w-3xl page-padding">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">Terms · 11 August 2026</p>
-        <h1 className="mt-4 font-serif text-5xl">Terms of use</h1>
+        <h1 className="heading-display mt-4">Terms of use</h1>
         <div className="mt-10 space-y-6 leading-relaxed text-ink-2">
           <p>
             MIND provides education about psychology and neuroscience. It does not provide medical or psychological treatment, does not

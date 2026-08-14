@@ -26,7 +26,7 @@ export default function AppStudioShell({ children }: { children: React.ReactNode
   }
 
   if (!ready || !user) {
-    return <div className="px-8 py-16 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Opening the studio…</div>;
+    return <div className="page-padding font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Opening the studio…</div>;
   }
 
   return (

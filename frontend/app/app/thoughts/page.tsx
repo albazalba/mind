@@ -20,9 +20,9 @@ export default function ThoughtsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-8 py-16">
+    <main className="mx-auto max-w-2xl page-padding">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Cognition</p>
-      <h1 className="mt-3 font-serif text-5xl tracking-tightish">Thought Explorer</h1>
+      <h1 className="heading-display mt-3">Thought Explorer</h1>
       <p className="mt-5 text-ink-2">Separate a sticky thought from the situation, the evidence, and the move it produces.</p>
       <form onSubmit={onSubmit} className="mt-10 space-y-6">
         <label className="block">

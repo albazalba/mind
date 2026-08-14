@@ -36,11 +36,11 @@ export function KnowledgeArticle({ topic }: { topic: KnowledgeTopic }) {
       />
       {topic.faqs.length ? <JsonLd data={faqJsonLd(topic.faqs)} /> : null}
       <SiteHeader />
-      <article className="mx-auto max-w-3xl px-6 py-16">
+      <article className="mx-auto max-w-3xl page-padding">
         <Breadcrumbs items={crumbs} />
-        <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">{topic.kicker}</p>
-        <h1 className="mt-4 font-serif text-5xl tracking-tightish">{topic.title}</h1>
-        <p className="mt-8 text-xl leading-relaxed text-ink-2">{topic.shortAnswer}</p>
+        <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3 sm:mt-6">{topic.kicker}</p>
+        <h1 className="heading-display mt-4">{topic.title}</h1>
+        <p className="mt-6 text-lg leading-relaxed text-ink-2 sm:mt-8 sm:text-xl">{topic.shortAnswer}</p>
         <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-4">
           Written by MIND editorial · Reviewed {topic.reviewed} · Updated {topic.updated}
         </p>

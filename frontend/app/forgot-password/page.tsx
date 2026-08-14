@@ -24,8 +24,8 @@ export default function ForgotPasswordPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-md px-6 py-20">
-        <h1 className="font-serif text-4xl">Reset</h1>
+      <main className="mx-auto max-w-md page-padding">
+        <h1 className="font-serif text-3xl sm:text-4xl">Reset</h1>
         <p className="mt-3 text-ink-3">We will send instructions if an account exists for that email.</p>
         {done ? (
           <p className="mt-10 text-ink-2">If an account exists for this email, we sent instructions.</p>
@@ -38,7 +38,7 @@ export default function ForgotPasswordPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-2 w-full border-b border-ink bg-transparent py-2 outline-none"
+                className="mt-2 w-full border-b border-ink bg-transparent py-3 text-base outline-none"
               />
             </label>
             <button

@@ -2,8 +2,11 @@ import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-rule">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-ink-3 md:flex-row md:justify-between">
+    <footer className="mt-16 border-t border-rule sm:mt-24">
+      <div
+        className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-ink-3 sm:px-6 md:flex-row md:justify-between"
+        style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))" }}
+      >
         <p className="max-w-xl">
           MIND is an educational system. It is not a licensed clinician, not a diagnostic instrument, and not a crisis service.
           If you are in danger, contact local emergency services. International Association for Suicide Prevention:{" "}

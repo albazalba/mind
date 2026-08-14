@@ -30,11 +30,11 @@ export default function PrivacySettingsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-8 py-16">
+    <main className="mx-auto max-w-2xl page-padding">
       <Link href="/app/settings" className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">
         Settings
       </Link>
-      <h1 className="mt-3 font-serif text-5xl tracking-tightish">Privacy</h1>
+      <h1 className="heading-display mt-3">Privacy</h1>
       <p className="mt-5 text-ink-2">
         Conversations are treated as sensitive. Export and deletion happen on the server after you confirm it is you.
         Deleted psychological conversations are not kept as a hidden archive.

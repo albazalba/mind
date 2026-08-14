@@ -12,9 +12,9 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <article className="mx-auto max-w-3xl px-6 py-16">
+      <article className="mx-auto max-w-3xl page-padding">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">Policy · 11 August 2026</p>
-        <h1 className="mt-4 font-serif text-5xl">Privacy</h1>
+        <h1 className="heading-display mt-4">Privacy</h1>
         <div className="mt-10 space-y-6 leading-relaxed text-ink-2">
           <p>
             Conversations in MIND can be among the most sensitive text a person will type into software. The product is designed around

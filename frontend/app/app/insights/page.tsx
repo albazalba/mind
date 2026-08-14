@@ -18,9 +18,9 @@ export default function InsightsPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-2xl px-8 py-16">
+    <main className="mx-auto max-w-2xl page-padding">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Hypotheses</p>
-      <h1 className="mt-3 font-serif text-5xl tracking-tightish">Insights</h1>
+      <h1 className="heading-display mt-3">Insights</h1>
       <p className="mt-5 text-ink-2">
         Observations drawn from repeated themes. They are not diagnoses. Reject or correct anything that is wrong — the system should
         learn the correction.

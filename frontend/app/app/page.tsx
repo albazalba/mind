@@ -19,10 +19,10 @@ export default function AppHomePage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-8 py-20">
+    <main className="mx-auto max-w-2xl page-padding">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Studio</p>
-      <h1 className="mt-4 font-serif text-5xl tracking-tightish">What is on your mind?</h1>
-      <p className="mt-5 text-ink-2">
+      <h1 className="heading-display mt-4">What is on your mind?</h1>
+      <p className="mt-5 text-base leading-relaxed text-ink-2 sm:text-lg">
         A thought, a pattern, a hesitation, a relationship, a question about the brain. We will not diagnose it. We will try to
         understand it.
       </p>
@@ -31,13 +31,13 @@ export default function AppHomePage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={5}
-          className="w-full border-b border-ink bg-transparent py-3 outline-none"
+          className="min-h-[120px] w-full border-b border-ink bg-transparent py-3 text-base outline-none sm:text-[inherit]"
           placeholder="I know I need to study but I keep opening Instagram."
         />
         <button
           type="submit"
           disabled={busy}
-          className="mt-8 border border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper"
+          className="touch-target mt-8 border border-ink bg-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper"
         >
           {busy ? "Analyzing…" : "Begin"}
         </button>

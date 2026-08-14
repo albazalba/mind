@@ -27,8 +27,8 @@ function Verify() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-md px-6 py-20">
-        <h1 className="font-serif text-4xl">Verify email</h1>
+      <main className="mx-auto max-w-md page-padding">
+        <h1 className="font-serif text-3xl sm:text-4xl">Verify email</h1>
         {error ? (
           <p className="mt-8 text-danger">{error}</p>
         ) : (

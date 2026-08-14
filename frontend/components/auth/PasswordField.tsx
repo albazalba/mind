@@ -46,7 +46,7 @@ export function PasswordField({
           type="button"
           aria-label={visible ? "Hide password" : "Show password"}
           onClick={() => setVisible((v) => !v)}
-          className="shrink-0 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3"
+          className="touch-target shrink-0 self-center font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3"
         >
           {visible ? "Hide" : "Show"}
         </button>

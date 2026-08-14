@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { MobileDrawer } from "@/components/layout/MobileDrawer";
 import { api } from "@/lib/api";
 import type { ConversationSummary, User } from "@/lib/types";
 
@@ -34,6 +35,110 @@ const NAV = [
   { href: "/app/saved", label: "Saved" },
 ];
 
+function SidebarContent({
+  pathname,
+  conversations,
+  onNew,
+  user,
+  signingOut,
+  signOut,
+  onNavigate,
+}: {
+  pathname: string;
+  conversations: ConversationSummary[];
+  onNew: () => void;
+  user: User;
+  signingOut: boolean;
+  signOut: () => void;
+  onNavigate?: () => void;
+}) {
+  return (
+    <>
+      <div className="flex items-baseline justify-between">
+        <Link href="/" className="font-serif text-lg italic" onClick={onNavigate}>
+          MIND
+        </Link>
+        <button
+          type="button"
+          onClick={() => {
+            onNew();
+            onNavigate?.();
+          }}
+          className="touch-target font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3 hover:text-ink"
+        >
+          New
+        </button>
+      </div>
+      <nav className="mt-8 space-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3 lg:mt-10 lg:space-y-2">
+        {NAV.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onNavigate}
+            className={`touch-target block rounded-sm px-1 py-1.5 ${pathname === item.href ? "text-ink" : "hover:text-ink"}`}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="mt-10 min-h-0 flex-1 lg:mt-12">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-4">Previous</p>
+        <ul className="mt-3 space-y-3">
+          {conversations.map((c) => (
+            <li key={c.id}>
+              <Link
+                href={`/app/c/${c.id}`}
+                onClick={onNavigate}
+                className="block py-0.5 text-sm leading-snug text-ink-2 hover:text-ink"
+              >
+                {c.title}
+              </Link>
+            </li>
+          ))}
+          {!conversations.length ? <li className="text-sm text-ink-4">No explorations yet.</li> : null}
+        </ul>
+      </div>
+      <div className="mt-8 border-t border-rule pt-5">
+        <p className="truncate text-sm text-ink-2" title={user.email}>
+          {user.display_name || user.email}
+        </p>
+        <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.12em] text-ink-4">{user.email}</p>
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+          <Link
+            href="/app/settings/profile"
+            onClick={onNavigate}
+            className={`touch-target ${pathname.startsWith("/app/settings/profile") ? "text-ink" : "text-ink-3 hover:text-ink"}`}
+          >
+            Profile
+          </Link>
+          <Link
+            href="/app/settings"
+            onClick={onNavigate}
+            className={`touch-target ${
+              pathname === "/app/settings" ||
+              pathname.startsWith("/app/settings/security") ||
+              pathname.startsWith("/app/settings/privacy")
+                ? "text-ink"
+                : "text-ink-3 hover:text-ink"
+            }`}
+          >
+            Settings
+          </Link>
+          <button
+            type="button"
+            onClick={signOut}
+            disabled={signingOut}
+            className="touch-target text-ink-3 hover:text-ink disabled:opacity-50"
+          >
+            {signingOut ? "Signing out…" : "Sign out"}
+          </button>
+        </div>
+        <AiStatus />
+      </div>
+    </>
+  );
+}
+
 export function WorkspaceShell({
   children,
   conversations,
@@ -48,6 +153,7 @@ export function WorkspaceShell({
   const pathname = usePathname();
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
 
   async function signOut() {
     setSigningOut(true);
@@ -58,78 +164,55 @@ export function WorkspaceShell({
     }
   }
 
+  const sidebarProps = {
+    pathname,
+    conversations,
+    onNew,
+    user,
+    signingOut,
+    signOut,
+  };
+
   return (
-    <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[240px_1fr]">
-      <aside className="flex flex-col border-r border-rule px-5 py-6 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
-        <div className="flex items-baseline justify-between">
-          <Link href="/" className="font-serif text-lg italic">
-            MIND
-          </Link>
-          <button onClick={onNew} className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3 hover:text-ink">
+    <div className="studio-dvh flex min-h-0 flex-col lg:grid lg:grid-cols-[min(100%,280px)_1fr]">
+      <header
+        className="sticky top-0 z-30 flex items-center justify-between border-b border-rule bg-paper/95 px-4 py-3 backdrop-blur-sm lg:hidden"
+        style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
+      >
+        <Link href="/app" className="font-serif text-lg italic">
+          MIND
+        </Link>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onNew}
+            className="touch-target font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3"
+          >
             New
           </button>
+          <button
+            type="button"
+            aria-expanded={navOpen}
+            aria-controls="studio-mobile-nav"
+            onClick={() => setNavOpen(true)}
+            className="touch-target font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3"
+          >
+            Menu
+          </button>
         </div>
-        <nav className="mt-10 space-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`block ${pathname === item.href ? "text-ink" : "hover:text-ink"}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-12 min-h-0 flex-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-4">Previous</p>
-          <ul className="mt-3 space-y-3">
-            {conversations.map((c) => (
-              <li key={c.id}>
-                <Link href={`/app/c/${c.id}`} className="block text-sm leading-snug text-ink-2 hover:text-ink">
-                  {c.title}
-                </Link>
-              </li>
-            ))}
-            {!conversations.length ? <li className="text-sm text-ink-4">No explorations yet.</li> : null}
-          </ul>
-        </div>
-        <div className="mt-8 border-t border-rule pt-5">
-          <p className="truncate text-sm text-ink-2" title={user.email}>
-            {user.display_name || user.email}
-          </p>
-          <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.12em] text-ink-4">{user.email}</p>
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em]">
-            <Link
-              href="/app/settings/profile"
-              className={pathname.startsWith("/app/settings/profile") ? "text-ink" : "text-ink-3 hover:text-ink"}
-            >
-              Profile
-            </Link>
-            <Link
-              href="/app/settings"
-              className={
-                pathname === "/app/settings" ||
-                pathname.startsWith("/app/settings/security") ||
-                pathname.startsWith("/app/settings/privacy")
-                  ? "text-ink"
-                  : "text-ink-3 hover:text-ink"
-              }
-            >
-              Settings
-            </Link>
-            <button
-              type="button"
-              onClick={signOut}
-              disabled={signingOut}
-              className="text-ink-3 hover:text-ink disabled:opacity-50"
-            >
-              {signingOut ? "Signing out…" : "Sign out"}
-            </button>
-          </div>
-          <AiStatus />
-        </div>
+      </header>
+
+      <aside className="hidden flex-col border-r border-rule px-5 py-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto">
+        <SidebarContent {...sidebarProps} />
       </aside>
-      <div className="min-w-0">{children}</div>
+
+      <MobileDrawer open={navOpen} onClose={() => setNavOpen(false)} title="Studio">
+        <div id="studio-mobile-nav">
+          <SidebarContent {...sidebarProps} onNavigate={() => setNavOpen(false)} />
+        </div>
+      </MobileDrawer>
+
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
     </div>
   );
 }
