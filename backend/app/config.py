@@ -106,3 +106,40 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+_INSECURE_SECRET_MARKERS = frozenset(
+    {
+        "dev-secret-change",
+        "dev-jwt-change",
+        "change-me-to-a-long-random-string",
+        "change-me-jwt-secret",
+        "change-me-auth-secret",
+        "change-me-session-secret",
+        "change-me-encryption-key",
+    }
+)
+
+
+def assert_production_secrets(settings: Settings) -> None:
+    """Fail fast when production would run with documented dev defaults."""
+    if settings.app_env != "production":
+        return
+    problems: list[str] = []
+    if not settings.app_secret_key or settings.app_secret_key in _INSECURE_SECRET_MARKERS:
+        problems.append("APP_SECRET_KEY")
+    if not settings.jwt_secret or settings.jwt_secret in _INSECURE_SECRET_MARKERS:
+        problems.append("JWT_SECRET")
+    signing = settings.signing_secret
+    if not signing or signing in _INSECURE_SECRET_MARKERS:
+        problems.append("AUTH_SECRET or SESSION_SECRET")
+    if settings.encryption_key in _INSECURE_SECRET_MARKERS:
+        problems.append("ENCRYPTION_KEY")
+    if "mind:mind@" in settings.database_url:
+        problems.append("DATABASE_URL (dev credentials)")
+    if problems:
+        joined = ", ".join(problems)
+        raise RuntimeError(
+            f"Production misconfiguration: replace insecure defaults for {joined}. "
+            "See docs/security.md and docs/security-audit.md."
+        )

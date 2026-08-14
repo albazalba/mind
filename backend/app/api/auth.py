@@ -432,6 +432,7 @@ async def providers():
 
 @router.get("/dev/outbox")
 async def dev_outbox():
-    if get_settings().app_env == "production":
+    settings = get_settings()
+    if settings.app_env != "development":
         raise HTTPException(404, "Not found")
     return recent_outbox()

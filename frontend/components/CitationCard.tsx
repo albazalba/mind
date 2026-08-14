@@ -1,11 +1,12 @@
 import type { Citation } from "@/lib/types";
+import { safeExternalHref } from "@/lib/safeUrl";
 import { EvidenceBadge } from "./EvidenceBadge";
 
 export function CitationCard({ citation, compact = false }: { citation: Citation; compact?: boolean }) {
-  const href =
-    citation.url ||
+  const constructed =
     (citation.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${citation.pmid}/` : "") ||
     (citation.doi ? `https://doi.org/${citation.doi}` : "");
+  const href = safeExternalHref(citation.url) || safeExternalHref(constructed) || constructed || null;
   if (!citation.doi && !citation.pmid) return null;
 
   if (compact) {

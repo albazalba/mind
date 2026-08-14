@@ -10,6 +10,8 @@ __pycache__
 .ruff_cache
 .env
 .env.local
+.env.production
+frontend/.env.production
 *.egg-info
 .DS_Store
 frontend/tsconfig.tsbuildinfo

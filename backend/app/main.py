@@ -16,7 +16,7 @@ from app.api.research import router as research_router
 from app.api.security import router as security_router
 from app.auth.origin import OriginGuardMiddleware, SecurityHeadersMiddleware
 from app.auth.schema import ensure_auth_schema
-from app.config import get_settings
+from app.config import assert_production_secrets, get_settings
 from app.database import DATABASE_URL, USING_SQLITE, Base, SessionLocal, engine
 from app.logging import configure_logging
 from app.models import Concept
@@ -25,6 +25,7 @@ from app.models import Concept
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     configure_logging()
+    assert_production_secrets(get_settings())
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
         await ensure_auth_schema(conn)
@@ -63,6 +64,8 @@ app.include_router(admin_router, prefix="/api")
 
 @app.get("/api/health")
 async def health():
+    if settings.app_env == "production":
+        return {"ok": True}
     from app.ai.providers import resolve_provider
 
     provider = resolve_provider()

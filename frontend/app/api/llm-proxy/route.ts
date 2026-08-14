@@ -1,20 +1,7 @@
-import { readFileSync } from "fs";
-import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 
 function groqKey(): string {
-  if (process.env.GROQ_API_KEY?.trim()) return process.env.GROQ_API_KEY.trim();
-  try {
-    const raw = readFileSync(path.resolve(process.cwd(), "..", ".env"), "utf8");
-    for (const line of raw.split("\n")) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith("#") || !trimmed.startsWith("GROQ_API_KEY=")) continue;
-      return trimmed.slice("GROQ_API_KEY=".length).trim().replace(/^['"]|['"]$/g, "");
-    }
-  } catch {
-    /* ignore */
-  }
-  return "";
+  return process.env.GROQ_API_KEY?.trim() || "";
 }
 
 export async function POST(request: NextRequest) {

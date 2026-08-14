@@ -12,6 +12,11 @@ from app.agents.thought_explorer import explore_thought_async
 from app.database import get_db
 from app.models import Conversation, Experiment, Insight, SavedConcept, User
 from app.services.auth import require_verified as get_current_user
+from app.services.feature_safety import (
+    assess_feature_text,
+    explain_brain_safety_response,
+    thought_explorer_safety_response,
+)
 from app.services.insights import generate_insights
 
 router = APIRouter(tags=["features"])
@@ -53,16 +58,24 @@ class SaveConceptIn(BaseModel):
 
 @router.post("/explain-brain")
 async def explain_brain(body: ExplainIn, user: User = Depends(get_current_user)):
-    if len(body.experience.strip()) < 8:
+    text = body.experience.strip()
+    if len(text) < 8:
         raise HTTPException(400, "Describe the experience in a little more detail.")
-    return await build_chain_async(body.experience.strip())
+    safety = assess_feature_text(text)
+    if safety.block_pipeline:
+        return explain_brain_safety_response(text, safety)
+    return await build_chain_async(text)
 
 
 @router.post("/thought-explorer")
 async def thought_explorer(body: ThoughtIn, user: User = Depends(get_current_user)):
-    if len(body.thought.strip()) < 8:
+    text = body.thought.strip()
+    if len(text) < 8:
         raise HTTPException(400, "Enter the thought as you actually hear it.")
-    return await explore_thought_async(body.thought.strip(), body.situation)
+    safety = assess_feature_text(text)
+    if safety.block_pipeline:
+        return thought_explorer_safety_response(text, body.situation, safety)
+    return await explore_thought_async(text, body.situation)
 
 
 @router.get("/insights")

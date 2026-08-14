@@ -6,6 +6,7 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { PasswordField } from "@/components/auth/PasswordField";
 import { SiteHeader } from "@/components/SiteHeader";
 import { api } from "@/lib/api";
+import { safeInternalPath } from "@/lib/safeUrl";
 
 function LoginForm() {
   const router = useRouter();
@@ -39,7 +40,7 @@ function LoginForm() {
         setBusy(false);
         return;
       }
-      router.push(params.get("next") || "/app");
+      router.push(safeInternalPath(params.get("next")));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in");
       setBusy(false);

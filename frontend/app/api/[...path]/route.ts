@@ -63,10 +63,7 @@ async function proxy(request: NextRequest, path: string[]) {
       cache: "no-store",
     });
   } catch {
-    return Response.json(
-      { detail: `Backend unreachable at ${BACKEND}. Start the API or update BACKEND_ORIGIN.` },
-      { status: 502 },
-    );
+    return Response.json({ detail: "Backend unreachable. Try again in a moment." }, { status: 502 });
   }
 
   const outHeaders = new Headers();

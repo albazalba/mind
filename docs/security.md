@@ -36,3 +36,6 @@ TOTP is implemented. Recovery codes are shown once and stored hashed. Passkeys/W
 4. Redis for rate limits
 5. Configure Google/Apple only with verified redirect URIs
 6. Run migrations / allow startup `create_all` + `ensure_auth_schema`
+7. API **refuses to start** in production if default secrets remain (`assert_production_secrets` in `config.py`)
+
+Full audit: `docs/security-audit.md`. Pre-deploy checklist: `docs/security-checklist.md`.

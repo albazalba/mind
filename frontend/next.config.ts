@@ -1,8 +1,6 @@
 import path from "path";
 import type { NextConfig } from "next";
 
-const backend = (process.env.BACKEND_ORIGIN || "http://127.0.0.1:8009").trim().replace(/\/$/, "");
-
 const LEGACY: Record<string, string> = {
   memory: "/neuroscience/memory",
   attention: "/neuroscience/attention",
@@ -48,9 +46,6 @@ const PRIVATE = [
 const nextConfig: NextConfig = {
   trailingSlash: false,
   outputFileTracingRoot: path.resolve(process.cwd()),
-  env: {
-    BACKEND_ORIGIN: backend,
-  },
   async redirects() {
     return [
       { source: "/settings", destination: "/app/settings", permanent: false },
@@ -71,6 +66,16 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; " +
+              "img-src 'self' data: https:; connect-src 'self' https:; style-src 'self' 'unsafe-inline'; " +
+              "script-src 'self' 'unsafe-inline'",
+          },
+          ...(process.env.NODE_ENV === "production"
+            ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }]
+            : []),
         ],
       },
       ...PRIVATE.map((source) => ({

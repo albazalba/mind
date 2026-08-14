@@ -8,7 +8,7 @@
 
 | Path | Covers |
 |---|---|
-| `tests/auth/` | Passwords/tokens, MFA crypto, authorization helpers, API flows (register/login/reset/IDOR/CSRF/enumeration) |
+| `tests/auth/` | Passwords/tokens, MFA crypto, authorization helpers, API flows (register/login/reset/IDOR/CSRF/enumeration), feature safety gate |
 | `tests/ai/` | Parse/JSON, eval cases, citation filtering |
 | `tests/psychology/` | Intent, patterns, explain/thought heuristics |
 | `tests/research/` | Seed papers have DOI/PMID; composer drops uncited |
