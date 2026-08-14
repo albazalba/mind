@@ -11,7 +11,7 @@ export default function SavedPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-2xl page-padding">
+    <main className="studio-scroll mx-auto max-w-2xl page-padding">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Library</p>
       <h1 className="heading-display mt-3">Saved concepts</h1>
       <ul className="mt-12 space-y-8">

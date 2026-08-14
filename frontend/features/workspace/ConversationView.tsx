@@ -44,7 +44,6 @@ export function ConversationView({
   const [contextOpen, setContextOpen] = useState(false);
   const streamRef = useRef("");
   const scrollRef = useRef<HTMLDivElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     api.conversation(conversationId).then((data) => {
@@ -54,7 +53,9 @@ export function ConversationView({
   }, [conversationId, onTitle]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const panel = scrollRef.current;
+    if (!panel) return;
+    panel.scrollTo({ top: panel.scrollHeight, behavior: "smooth" });
   }, [messages, streamText, busy]);
 
   const lastSidebar: Sidebar | null | undefined = [...messages]
@@ -139,11 +140,11 @@ export function ConversationView({
   const clarifying = last?.structured?.clarifying;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:h-auto lg:min-h-0 lg:flex-none lg:overflow-visible xl:grid xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
-      <div className="flex min-h-0 flex-1 flex-col lg:block lg:min-h-0">
+    <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden xl:grid xl:min-h-0 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <div
           ref={scrollRef}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] lg:overflow-visible lg:flex-none"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]"
         >
           <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-10 md:py-12">
             {!messages.length && !busy ? (
@@ -209,7 +210,6 @@ export function ConversationView({
               </div>
             ) : null}
             {error ? <p className="mt-6 text-sm text-danger">{error}</p> : null}
-            <div ref={bottomRef} aria-hidden className="h-4" />
           </div>
         </div>
 
@@ -228,7 +228,7 @@ export function ConversationView({
 
         <form
           onSubmit={onSubmit}
-          className="sticky bottom-0 shrink-0 border-t border-rule bg-paper/95 backdrop-blur-sm"
+          className="shrink-0 border-t border-rule bg-paper/95 backdrop-blur-sm"
           style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto flex max-w-2xl items-end gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">

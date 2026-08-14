@@ -60,7 +60,7 @@ Account controls live in the sidebar footer of `WorkspaceShell`, not only on the
 - Global utilities in `app/globals.css`: `.touch-target` (44px min), `.page-padding`, `.heading-display`, `.studio-dvh`, `overflow-x: hidden`, `prefers-reduced-motion`.
 - Public nav collapses to drawer below `lg`; studio nav below `lg` uses the same `MobileDrawer`.
 - Chat context (`RightRail`) is hidden below `xl`; `ConversationView` exposes a bottom sheet instead.
-- **Scroll:** mobile studio uses a bounded `100dvh` shell with internal message scroll; `lg+` uses normal document scroll (avoids clipped desktop conversations).
+- **Scroll:** studio shell is viewport-locked (`100dvh`). Chat scrolls inside the message pane only; sidebar and right rail scroll independently; other studio pages use `.studio-scroll`.
 - Safe-area insets on sticky header, chat input, footer, and drawers.
 
 ## Change checklist

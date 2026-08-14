@@ -5,7 +5,7 @@ import type { Sidebar } from "@/lib/types";
 
 export function RightRail({ sidebar }: { sidebar?: Sidebar | null }) {
   return (
-    <aside className="hidden border-l border-rule px-4 py-8 xl:sticky xl:top-0 xl:block xl:max-h-screen xl:self-start xl:overflow-y-auto xl:px-6 xl:py-10">
+    <aside className="hidden min-h-0 overflow-y-auto border-l border-rule px-4 py-8 xl:block xl:px-6 xl:py-10">
       {!sidebar ? (
         <>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-4">Notebook</p>

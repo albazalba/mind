@@ -13,7 +13,7 @@ export default function ExperimentsPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-2xl page-padding">
+    <main className="studio-scroll mx-auto max-w-2xl page-padding">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Learning</p>
       <h1 className="heading-display mt-3">Behavioral experiments</h1>
       <p className="mt-5 text-ink-2">Predict, try, observe. Advice that is never tested stays folklore.</p>

@@ -29,7 +29,7 @@ export default function ProfileSettingsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl page-padding">
+    <main className="studio-scroll mx-auto max-w-2xl page-padding">
       <Link href="/app/settings" className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">
         Settings
       </Link>

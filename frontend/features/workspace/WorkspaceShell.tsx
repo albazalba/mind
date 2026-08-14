@@ -174,9 +174,9 @@ export function WorkspaceShell({
   };
 
   return (
-    <div className="flex h-[100dvh] max-h-[100dvh] min-h-0 flex-col overflow-hidden lg:h-auto lg:max-h-none lg:min-h-screen lg:overflow-visible lg:grid lg:grid-cols-[min(100%,280px)_1fr]">
+    <div className="flex h-[100dvh] max-h-[100dvh] min-h-0 flex-col overflow-hidden lg:grid lg:grid-cols-[min(100%,280px)_1fr]">
       <header
-        className="sticky top-0 z-30 flex items-center justify-between border-b border-rule bg-paper/95 px-4 py-3 backdrop-blur-sm lg:hidden"
+        className="z-30 flex shrink-0 items-center justify-between border-b border-rule bg-paper/95 px-4 py-3 backdrop-blur-sm lg:hidden"
         style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
       >
         <Link href="/app" className="font-serif text-lg italic">
@@ -202,7 +202,7 @@ export function WorkspaceShell({
         </div>
       </header>
 
-      <aside className="hidden flex-col border-r border-rule px-5 py-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto">
+      <aside className="hidden min-h-0 flex-col overflow-y-auto border-r border-rule px-5 py-6 lg:flex">
         <SidebarContent {...sidebarProps} />
       </aside>
 
@@ -212,7 +212,7 @@ export function WorkspaceShell({
         </div>
       </MobileDrawer>
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">{children}</div>
     </div>
   );
 }

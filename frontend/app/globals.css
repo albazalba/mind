@@ -38,9 +38,8 @@ body {
     @apply font-serif text-3xl tracking-tightish sm:text-4xl md:text-5xl;
   }
 
-  .studio-dvh {
-    min-height: 100dvh;
-    min-height: 100vh;
+  .studio-scroll {
+    @apply min-h-0 flex-1 overflow-y-auto;
   }
 }
 
